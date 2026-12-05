@@ -93,8 +93,8 @@ function PlansContent() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
-      <div className="mb-12 text-center animate-fade-in-up">
+    <div className="workspace-page mx-auto max-w-5xl px-6 py-12">
+      <div className="workspace-heading mb-12 text-center animate-fade-in-up">
         <div className="mb-3 flex items-center justify-center gap-2 text-sm text-primary">
           <TrendingUp className="h-4 w-4" />
           Pricing Plans
@@ -114,7 +114,7 @@ function PlansContent() {
         </div>
         <div className="grid gap-3 md:grid-cols-3">
           {INCLUDED_FEATURES.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="rounded-2xl border border-border/50 bg-card/40 p-4">
+            <article key={title} className="workspace-panel p-4">
               <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <Icon className="h-4 w-4" />
               </div>
@@ -147,7 +147,7 @@ function PlansContent() {
             <div
               key={tierId}
               className={cn(
-                'relative flex flex-col rounded-2xl border p-6 transition-all animate-fade-in-up',
+                'workspace-panel relative flex flex-col p-6 transition-all animate-fade-in-up',
                 config.highlight
                   ? 'border-primary/40 bg-card/60 shadow-lg shadow-primary/5'
                   : 'border-border/50 bg-card/30',

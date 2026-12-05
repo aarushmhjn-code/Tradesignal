@@ -103,8 +103,8 @@ function PaperSandboxContent() {
   const totalPnl = allQuotesLoaded ? cash + totalAssetValue - PAPER_STARTING_CASH : null;
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <main className="workspace-page mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10">
+      <div className="workspace-heading mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="mb-2 flex items-center gap-2 text-sm text-primary">
             <Wallet className="h-4 w-4" /> Practice mode
@@ -152,7 +152,7 @@ function PaperSandboxContent() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,0.7fr)]">
-        <section className="rounded-2xl border border-border/50 bg-card/40 p-4 sm:p-5">
+        <section className="workspace-panel p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
               <h2 className="font-semibold">Mock holdings</h2>
@@ -197,7 +197,7 @@ function PaperSandboxContent() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-border/50 bg-card/40 p-4 sm:p-5">
+        <section className="workspace-panel p-4 sm:p-5">
           <h2 className="mb-1 font-semibold">Trade history</h2>
           <p className="mb-4 text-xs text-muted-foreground">Your latest simulated orders.</p>
           {trades.length === 0 ? (
@@ -207,7 +207,7 @@ function PaperSandboxContent() {
           ) : (
             <div className="max-h-[28rem] space-y-3 overflow-y-auto pr-1">
               {trades.map((trade) => (
-                <div key={trade.id} className="flex items-start gap-3 rounded-xl border border-border/40 bg-secondary/15 p-3">
+                <div key={trade.id} className="workspace-panel flex items-start gap-3 p-3">
                   <div className={cn('mt-0.5 rounded-lg p-2', trade.side === 'buy' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning')}>
                     {trade.side === 'buy' ? <ArrowDownToLine className="h-4 w-4" /> : <ArrowUpFromLine className="h-4 w-4" />}
                   </div>
@@ -250,7 +250,7 @@ function SummaryCard({
   valueClassName?: string;
 }) {
   return (
-    <div className="rounded-xl border border-border/50 bg-card/40 p-4">
+    <div className="workspace-panel p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className={cn('mt-2 text-xl font-semibold tabular-nums', valueClassName)}>{value}</p>
       {detail && <p className="mt-1 text-[11px] text-muted-foreground">{detail}</p>}

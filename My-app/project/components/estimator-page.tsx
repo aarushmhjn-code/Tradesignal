@@ -222,13 +222,13 @@ function EstimatorContent({ symbol }: { symbol: string }) {
       : 'hsl(var(--muted-foreground))';
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:py-10">
+    <div className="workspace-page mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:py-10">
       <Button variant="ghost" className="mb-6 gap-2" onClick={() => router.back()}>
         <ArrowLeft className="h-4 w-4" />
         Back
       </Button>
 
-      <div className="mb-6">
+      <div className="workspace-heading mb-6">
         <div className="mb-2 flex items-center gap-2 text-sm text-primary">
           <Sparkles className="h-4 w-4" />
           AI Estimator
@@ -242,14 +242,14 @@ function EstimatorContent({ symbol }: { symbol: string }) {
       </div>
 
       {loading && !stock && (
-        <div className="flex min-h-72 flex-col items-center justify-center gap-3 rounded-2xl border border-border/50 bg-card/40">
+        <div className="workspace-panel flex min-h-72 flex-col items-center justify-center gap-3">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
           <p className="text-sm text-muted-foreground">Loading market prices…</p>
         </div>
       )}
 
       {!loading && !stock && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/50 bg-card/40 p-4">
+        <div className="workspace-panel flex flex-wrap items-center justify-between gap-3 p-4">
           <p className="text-sm text-muted-foreground">
             {marketUnavailable ? 'Market prices are temporarily unavailable.' : 'Market prices are loading.'}
           </p>
@@ -301,7 +301,7 @@ function EstimatorContent({ symbol }: { symbol: string }) {
               )}
             </div>
           ) : (
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/50 bg-card/40 p-4">
+            <div className="workspace-panel mb-4 flex flex-wrap items-center justify-between gap-3 p-4">
               <p className="text-sm text-muted-foreground">
                 {loading
                   ? 'Your market chart is ready. Preparing the 30-day estimate…'
@@ -413,9 +413,9 @@ function EstimatorContent({ symbol }: { symbol: string }) {
                 outside this range. The AI confidence score is not a calibrated chance of being correct. This model
                 uses price history, not live news or verified company fundamentals.
               </p>
-              <section className="mt-4 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 text-blue-950 dark:text-blue-100">
+              <section className="workspace-panel mt-4 p-4">
                 <div className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                  <Sparkles className="h-4 w-4 text-blue-500" />
+                  <Sparkles className="h-4 w-4 text-primary" />
                   AI&apos;s take
                 </div>
                 <p className="text-sm leading-relaxed">
@@ -499,7 +499,7 @@ function PriceChart({
   const gradientId = stock.symbol.replace(/[^a-zA-Z0-9_-]/g, '-');
 
   return (
-    <section className="rounded-2xl border border-border/50 bg-card/40 p-4 sm:p-6">
+    <section className="workspace-panel p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
           <span className="h-0.5 w-5 rounded" style={{ backgroundColor: actualColor }} />
@@ -823,7 +823,7 @@ function Metric({
   detail?: string;
 }) {
   return (
-    <div className="rounded-xl border border-border/50 bg-card/40 p-4">
+    <div className="workspace-panel p-4">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className={`mt-1 flex items-center gap-2 text-lg font-semibold ${valueClassName ?? ''}`}>
         {icon}
@@ -853,7 +853,7 @@ function ScenarioCard({
     ? 'border-success/30 bg-success/5'
     : tone === 'red'
       ? 'border-error/30 bg-error/5'
-      : 'border-chart-4/30 bg-chart-4/5';
+      : 'border-primary/20 bg-primary/[0.04]';
   const delta = ((value / startPrice) - 1) * 100;
 
   return (

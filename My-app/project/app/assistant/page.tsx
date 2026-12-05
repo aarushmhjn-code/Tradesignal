@@ -291,8 +291,8 @@ function AssistantContent() {
 
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-10rem)] min-h-[24rem] max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 lg:h-[calc(100dvh-3rem)] lg:flex-row lg:py-6">
-      <aside className="flex max-h-40 shrink-0 flex-col rounded-2xl border border-border/40 bg-card/20 p-3 lg:max-h-none lg:w-60">
+    <div className="workspace-page mx-auto flex h-[calc(100dvh-10rem)] min-h-[24rem] max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 lg:h-[calc(100dvh-3rem)] lg:flex-row lg:py-6">
+      <aside className="workspace-panel flex max-h-40 shrink-0 flex-col p-3 lg:max-h-none lg:w-60">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="text-sm font-semibold">Chat history</h2>
           <Button
@@ -347,7 +347,7 @@ function AssistantContent() {
 
       <section className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col">
       {/* Header */}
-      <div className="mb-4 shrink-0">
+      <div className="workspace-heading mb-4 shrink-0">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20">
@@ -393,7 +393,7 @@ function AssistantContent() {
       {/* Messages */}
       <div
         ref={scrollRef}
-        className="flex-1 space-y-4 overflow-y-auto scrollbar-hide rounded-2xl border border-border/40 bg-card/20 p-4 sm:p-6"
+        className="workspace-panel flex-1 space-y-4 overflow-y-auto scrollbar-hide p-4 sm:p-6"
       >
         {messages.map((msg, i) => (
           <MessageBubble key={i} message={msg} />

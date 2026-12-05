@@ -362,7 +362,7 @@ async function consumeEstimatorAttempt(token: string, symbol: string): Promise<E
 }
 
 // ---- Groq 30-day forecast generator ----
-const GROQ_MODEL = "llama-3.3-70b-versatile";
+const GROQ_MODEL = Deno.env.get("GROQ_MODEL")?.trim() || "openai/gpt-oss-20b";
 
 interface AIForecastResult {
   direction: Direction;
@@ -545,7 +545,8 @@ async function callGroqAI(args: {
           },
         ],
         temperature: attempt === 0 ? 0.4 : 0.2,
-        max_tokens: 8192,
+        max_completion_tokens: 8192,
+        reasoning_effort: "medium",
         response_format: { type: "json_object" },
       }),
     });

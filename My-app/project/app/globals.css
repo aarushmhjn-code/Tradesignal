@@ -153,9 +153,6 @@
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 
-  h1, h2, h3 {
-    font-family: Georgia, "Times New Roman", serif;
-  }
 }
 
 @layer utilities {
@@ -322,4 +319,98 @@
 
 .animate-float {
   animation: float-up 3s ease-in-out infinite;
+}
+
+.landing-page {
+  background:
+    radial-gradient(ellipse at 78% 48%, hsl(var(--primary) / 0.09), transparent 42%),
+    linear-gradient(145deg, hsl(var(--background)), hsl(222 50% 4%));
+}
+
+.landing-grid {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.34) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 76%);
+  opacity: 0.2;
+}
+
+.landing-preview-glow {
+  background: radial-gradient(ellipse, hsl(var(--primary) / 0.2), transparent 68%);
+  filter: blur(28px);
+  opacity: 0.55;
+  animation: landing-glow 7s ease-in-out infinite alternate;
+  transition: opacity 300ms ease;
+}
+
+.landing-preview:hover .landing-preview-glow {
+  opacity: 0.9;
+}
+
+@keyframes landing-glow {
+  from {
+    transform: scale(0.9) translateY(0);
+  }
+  to {
+    transform: scale(1.05) translateY(-8px);
+  }
+}
+
+.workspace-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.workspace-page::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: -1;
+  width: min(52rem, 100%);
+  height: 22rem;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(ellipse at 82% 0, hsl(var(--chart-4) / 0.07), transparent 68%),
+    radial-gradient(ellipse at 48% 0, hsl(var(--primary) / 0.05), transparent 72%);
+}
+
+.workspace-page h1 {
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.workspace-heading {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid hsl(var(--border) / 0.8);
+}
+
+.workspace-heading p {
+  max-width: 52rem;
+}
+
+.workspace-panel {
+  border: 1px solid hsl(var(--border) / 0.9);
+  border-radius: 1rem;
+  background: linear-gradient(155deg, hsl(var(--card) / 0.96), hsl(var(--card) / 0.72));
+  box-shadow: 0 18px 44px -40px hsl(222 60% 2% / 0.95);
+}
+
+.workspace-panel-danger {
+  border: 1px solid hsl(var(--destructive) / 0.3);
+  border-radius: 1rem;
+  background: linear-gradient(155deg, hsl(var(--card) / 0.96), hsl(var(--destructive) / 0.04));
+  box-shadow: 0 18px 44px -40px hsl(222 60% 2% / 0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-preview-glow {
+    transition: none;
+    animation: none;
+  }
 }

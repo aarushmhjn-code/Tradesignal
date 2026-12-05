@@ -134,10 +134,10 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium transition-colors',
+                    'flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors',
                     active
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                      ? 'bg-primary/10 text-foreground shadow-sm ring-1 ring-inset ring-primary/25'
+                      : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground'
                   )}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -215,10 +215,10 @@ export function Navbar() {
       </Sheet>
 
     <aside className={cn(
-      'scrollbar-refined sticky top-0 z-50 hidden max-h-screen shrink-0 flex-col overflow-y-auto border-r border-border/50 bg-background/90 px-3 py-6 backdrop-blur-xl lg:flex lg:h-screen',
-      compact ? 'lg:w-[4.75rem]' : 'lg:w-64 lg:px-5'
+      'scrollbar-refined sticky top-0 z-50 hidden max-h-screen shrink-0 flex-col overflow-y-auto border-r border-primary/15 bg-background/95 px-3 py-5 lg:flex lg:h-screen',
+      compact ? 'lg:w-[4.75rem]' : 'lg:w-64 lg:px-4'
     )}>
-      <Link href="/" className={cn('mb-4 flex items-center gap-2.5 lg:mb-10', compact && 'lg:justify-center')}>
+      <Link href="/" className={cn('mb-6 flex items-center gap-2.5 px-1 lg:mb-8', compact && 'lg:justify-center')}>
         <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/20">
           <Activity className="h-5 w-5 text-primary" />
         </div>
@@ -227,7 +227,7 @@ export function Navbar() {
         </span>
       </Link>
 
-      <nav aria-label="Main navigation" className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-x-hidden lg:pb-0">
+      <nav aria-label="Main navigation" className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-x-hidden lg:pb-0">
         {links.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || (href === '/assistant' && pathname === '/assistant');
           return (
@@ -235,14 +235,14 @@ export function Navbar() {
               key={href}
               href={href}
               className={cn(
-                'flex shrink-0 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors lg:w-full',
+                'relative flex shrink-0 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-all duration-200 lg:w-full',
                 compact && 'lg:justify-center lg:px-2',
                 active
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+                  ? 'bg-primary/10 text-foreground shadow-sm ring-1 ring-inset ring-primary/25 before:absolute before:bottom-2 before:left-0 before:top-2 before:w-0.5 before:rounded-full before:bg-primary'
+                  : 'text-muted-foreground hover:bg-accent/70 hover:text-foreground',
               )}
             >
-              <Icon className="h-4 w-4 shrink-0" />
+              <Icon className={cn('h-[1.125rem] w-[1.125rem] shrink-0', active ? 'text-primary' : 'text-muted-foreground')} />
               <span className={cn(compact && 'lg:hidden')}>{label}</span>
             </Link>
           );
@@ -250,12 +250,12 @@ export function Navbar() {
       </nav>
 
       {!authLoading && user ? (
-        <div className={cn('mt-3 flex items-center justify-between gap-3 border-t border-border/50 pt-3 lg:mt-auto lg:block lg:pt-4', compact && 'lg:flex lg:flex-col lg:items-center')}>
-          <div className={cn('min-w-0', compact && 'lg:hidden')}>
+        <div className={cn('mt-auto rounded-xl border border-border/70 bg-card/60 p-3', compact && 'lg:flex lg:flex-col lg:items-center lg:p-2')}>
+          <div className={cn('mb-3 min-w-0', compact && 'lg:hidden')}>
             <Link
               href="/plans"
               className={cn(
-                'mb-1 inline-flex items-center gap-2 rounded-lg px-2 py-1 text-xs font-semibold lg:mb-3 lg:px-3 lg:py-2',
+                'mb-2 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold',
                 tier === 'expert'
                   ? 'bg-primary/10 text-primary'
                   : tier === 'pro'
@@ -268,7 +268,7 @@ export function Navbar() {
             </Link>
             <p className="truncate px-2 text-xs text-muted-foreground lg:px-3">{user.email}</p>
           </div>
-          <div className={cn('flex items-center gap-1', compact && 'lg:flex-col')}>
+          <div className={cn('flex flex-col gap-1', compact && 'lg:w-full')}>
             <button
               type="button"
               aria-pressed={jargonEnabled}
@@ -276,7 +276,7 @@ export function Navbar() {
               title={jargonEnabled ? 'Beginner terms: on' : 'Beginner terms: off'}
               onClick={() => setJargonEnabled(!jargonEnabled)}
               className={cn(
-                'flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs transition-colors hover:bg-accent',
+                'flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-sm transition-colors hover:bg-accent',
                 jargonEnabled ? 'text-primary' : 'text-muted-foreground'
               )}
             >
@@ -284,29 +284,32 @@ export function Navbar() {
               <span className={cn(compact && 'lg:hidden')}>Easy terms {jargonEnabled ? 'On' : 'Off'}</span>
             </button>
             <label className="sr-only" htmlFor="theme-select">Color theme</label>
-            <select
-              id="theme-select"
-              value={theme}
-              onChange={(event) => changeTheme(event.target.value as (typeof THEMES)[number]['id'])}
-              title="Choose color theme"
-              aria-label="Choose color theme"
-              className={cn('h-9 min-w-0 rounded-lg border border-border bg-secondary/40 px-2 text-xs text-foreground outline-none focus:ring-2 focus:ring-ring', compact && 'lg:w-10 lg:px-1')}
-            >
-              {THEMES.map((option) => (
-                <option key={option.id} value={option.id}>{option.label}</option>
-              ))}
-            </select>
-            <button
-              onClick={toggleCompact}
-              aria-label={compact ? 'Expand sidebar' : 'Collapse sidebar'}
-              title={compact ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="hidden h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground lg:flex"
-            >
-              {compact ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-            </button>
+            <div className={cn('flex items-center gap-2 px-3', compact && 'lg:flex-col lg:justify-center lg:gap-1 lg:px-0')}>
+              <Palette className={cn('h-4 w-4 shrink-0 text-muted-foreground', compact && 'lg:hidden')} />
+              <select
+                id="theme-select"
+                value={theme}
+                onChange={(event) => changeTheme(event.target.value as (typeof THEMES)[number]['id'])}
+                title="Choose color theme"
+                aria-label="Choose color theme"
+                className={cn('h-10 min-w-0 flex-1 rounded-lg border border-border bg-secondary/40 px-2 text-xs text-foreground outline-none focus:ring-2 focus:ring-ring', compact && 'lg:w-full lg:flex-none lg:px-1')}
+              >
+                {THEMES.map((option) => (
+                  <option key={option.id} value={option.id}>{option.label}</option>
+                ))}
+              </select>
+              <button
+                onClick={toggleCompact}
+                aria-label={compact ? 'Expand sidebar' : 'Collapse sidebar'}
+                title={compact ? 'Expand sidebar' : 'Collapse sidebar'}
+                className={cn('ml-auto hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground lg:flex', compact && 'lg:ml-0')}
+              >
+                {compact ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+              </button>
+            </div>
             <button
               onClick={handleSignOut}
-              className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="flex h-10 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               title="Sign out"
             >
               <LogOut className="h-4 w-4" />

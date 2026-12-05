@@ -46,16 +46,16 @@ export function AIConfidenceScore({ stock }: { stock: StockData }) {
   const color = !result || result.score < 45
     ? 'text-amber-400'
     : result.score < 70
-      ? 'text-sky-400'
-      : 'text-blue-400';
+      ? 'text-primary'
+      : 'text-success';
   const strokeColor = !result || result.score < 45
     ? 'stroke-amber-400'
     : result.score < 70
-      ? 'stroke-sky-400'
-      : 'stroke-blue-400';
+      ? 'stroke-primary'
+      : 'stroke-success';
 
   return (
-    <aside className="flex flex-col items-center rounded-2xl border border-border/50 bg-card/50 p-5 text-center">
+    <aside className="workspace-panel flex flex-col items-center p-5 text-center">
       <div className="mb-2 flex items-center gap-2 self-start text-left">
         <Activity className="h-4 w-4 text-primary" />
         <h2 className="text-sm font-semibold">AI confidence context</h2>

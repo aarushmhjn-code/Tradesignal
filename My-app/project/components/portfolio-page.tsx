@@ -276,8 +276,8 @@ function PortfolioContent() {
     (holdings.length === 0 || !quotesLoading);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
-      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+    <div className="workspace-page mx-auto max-w-5xl px-6 py-10">
+      <div className="workspace-heading mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Portfolio</h1>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -321,7 +321,7 @@ function PortfolioContent() {
       {error && <p role="alert" className="mb-4 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
       {notice && <p role="status" className="mb-4 rounded-lg border border-success/30 bg-success/10 p-3 text-sm text-success">{notice}</p>}
 
-      <section className="mb-6 rounded-xl border border-border/50 bg-card/40 p-5">
+      <section className="workspace-panel mb-6 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-sm text-muted-foreground">Estimated current portfolio value</p>
@@ -361,7 +361,7 @@ function PortfolioContent() {
         {currency !== 'USD' && <p className="mt-2 text-xs text-muted-foreground">FX rates are from Frankfurter and may be delayed.</p>}
       </section>
 
-      <div className="mb-6 overflow-x-auto rounded-xl border border-border/50 bg-card/30">
+      <div className="workspace-panel mb-6 overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="border-b border-border/50 text-xs text-muted-foreground">
             <tr>
@@ -406,7 +406,7 @@ function PortfolioContent() {
         </table>
       </div>
 
-      <section className="rounded-xl border border-border/50 bg-card/30 p-5">
+      <section className="workspace-panel p-5">
         <div className="mb-4 flex items-center gap-2">
           <FileSpreadsheet className="h-4 w-4 text-primary" />
           <h2 className="font-semibold">Import transaction history</h2>

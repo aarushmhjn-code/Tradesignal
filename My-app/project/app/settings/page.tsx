@@ -54,11 +54,11 @@ function SettingsContent() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-10">
+    <div className="workspace-page mx-auto max-w-3xl px-6 py-10">
       <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
       <p className="mt-2 text-muted-foreground">Manage your account and your personal data.</p>
 
-      <section className="mt-8 rounded-2xl border border-destructive/30 bg-card/50 p-5 sm:p-7">
+      <section className="workspace-panel-danger mt-8 p-5 sm:p-7">
         <div className="flex items-start gap-3">
           <div className="rounded-lg bg-destructive/10 p-2 text-destructive">
             <Trash2 className="h-5 w-5" />

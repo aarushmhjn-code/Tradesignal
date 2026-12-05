@@ -889,41 +889,60 @@ function DashboardContent() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
-      {/* Greeting */}
-      <div className="mb-10 animate-fade-in-up">
-        <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
-          {weekend ? (
-            <>
-              <span className="flex h-2 w-2 rounded-full bg-warning animate-pulse-dot" />
-              <span className="flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" /> Market is closed (weekend)
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="flex h-2 w-2 rounded-full bg-success animate-pulse-dot" />
-              <span>Market is live</span>
-              {autoRefresh && watchlist.length > 0 && (
-                <span className="ml-2 flex items-center gap-1 text-success">
-                  <Radio className="h-3.5 w-3.5 animate-pulse" />
-                  Auto-updating every 5 min
+    <div className="workspace-page mx-auto w-full max-w-[88rem] px-4 py-6 sm:px-6 sm:py-8 lg:px-10 2xl:px-12">
+      <section
+        className="workspace-panel mb-8 p-5 sm:p-7"
+      >
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-medium">
+            {weekend ? (
+              <>
+                <span className="flex h-2 w-2 rounded-full bg-warning animate-pulse-dot" />
+                <span className="flex items-center gap-1.5 rounded-full border border-warning/20 bg-warning/10 px-3 py-1.5 text-warning">
+                  <Clock className="h-3.5 w-3.5" /> Market is closed (weekend)
                 </span>
-              )}
-            </>
-          )}
+              </>
+            ) : (
+              <>
+                <span className="flex h-2 w-2 rounded-full bg-success animate-pulse-dot" />
+                <span className="flex items-center gap-1.5 rounded-full border border-success/20 bg-success/10 px-3 py-1.5 text-success">
+                  Market is live
+                </span>
+                {autoRefresh && watchlist.length > 0 && (
+                  <span className="flex items-center gap-1.5 rounded-full border border-border/60 bg-background/40 px-3 py-1.5 text-muted-foreground">
+                    <Radio className="h-3.5 w-3.5 animate-pulse" />
+                    Auto-updating every 5 min
+                  </span>
+                )}
+              </>
+            )}
+            </div>
+            <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+              Market watch
+            </h1>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+              Your market at a glance. Track the assets you care about and make sense of every move.
+            </p>
+            <p className="mt-4 max-w-3xl text-xs leading-5 text-muted-foreground/80">
+              Quotes may be delayed by the data provider. Daily change compares with the previous close; signals are summaries, not buy or sell advice.
+              {lastUpdated && <> Last watchlist refresh: {formatTimeAgo(lastUpdated)}.</>}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="min-w-32 rounded-lg border border-border/70 bg-background/40 px-4 py-3">
+              <p className="text-2xl font-semibold tabular-nums">{watchlist.length}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Assets tracked</p>
+            </div>
+            <div className="min-w-32 rounded-lg border border-border/70 bg-background/40 px-4 py-3">
+              <p className="text-2xl font-semibold tabular-nums text-success">
+                {watchlist.filter((item) => item.change_percent > 0).length}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">Moving up today</p>
+            </div>
+          </div>
         </div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-[2.65rem]">
-          Market watch
-        </h1>
-        <p className="mt-2 text-base text-muted-foreground">
-          Find an asset, track the move, and keep the context close.
-        </p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Quotes may be delayed by the data provider. Daily change compares with the previous close; signals are summaries, not buy or sell advice.
-          {lastUpdated && <> Last watchlist refresh: {formatTimeAgo(lastUpdated)}.</>}
-        </p>
-      </div>
+      </section>
 
       {recentSymbols.some((symbol) => watchlist.some((item) => item.symbol === symbol)) && (
         <section className="mb-6 flex flex-wrap items-center gap-2" aria-label="Recently viewed assets">
@@ -947,7 +966,7 @@ function DashboardContent() {
       )}
 
       {/* Search */}
-      <div className="relative z-20 mb-8 animate-fade-in-up" style={{ animationDelay: '0.05s' }}>
+      <div className="workspace-panel relative z-20 mb-8 p-4 sm:p-6">
         <form onSubmit={handleAddStock} className="flex gap-3">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

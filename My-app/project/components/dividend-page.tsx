@@ -202,11 +202,11 @@ function DividendContent() {
   }, [canUseFeature, tierLoading]);
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
+    <div className="workspace-page mx-auto max-w-5xl px-6 py-10">
       <Link href="/portfolio" className="mb-5 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Back to portfolio
       </Link>
-      <div className="mb-8">
+      <div className="workspace-heading mb-8">
         <h1 className="text-3xl font-bold tracking-tight">Dividend calendar ladder</h1>
         <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
           Project potential dividend payments from your imported holdings. Add annual dividends per share and payout frequency for each asset.
@@ -214,7 +214,7 @@ function DividendContent() {
       </div>
 
       {!tierLoading && !canUseFeature && (
-        <section className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-5">
+        <section className="workspace-panel mb-6 p-5">
           <h2 className="font-semibold">Expert feature</h2>
           <p className="mt-1 text-sm text-muted-foreground">The multi-year dividend ladder is available on the Expert plan.</p>
           <Button className="mt-3" onClick={() => setUpgradeOpen(true)}>Unlock with Expert</Button>
@@ -231,7 +231,7 @@ function DividendContent() {
         </section>
       ) : canUseFeature ? (
         <>
-          <section className="mb-6 rounded-xl border border-border/50 bg-card/30 p-5">
+          <section className="workspace-panel mb-6 p-5">
             <h2 className="mb-4 font-semibold">Dividend inputs by holding</h2>
             <p className="mb-4 text-xs text-muted-foreground">
               Enter each asset’s annual dividend per share in the same currency as its latest market quote. Growth and reinvestment are assumptions, not guaranteed outcomes.
@@ -240,7 +240,7 @@ function DividendContent() {
               {holdings.map((holding) => {
                 const form = forms[holding.symbol] || { annualDividend: '0', currency: 'USD', frequency: 'quarterly' as const, growth: '0' };
                 return (
-                  <div key={holding.symbol} className="grid gap-3 rounded-lg border border-border/40 p-3 sm:grid-cols-[1fr_1fr_1fr_1fr_1fr_auto] sm:items-end">
+                  <div key={holding.symbol} className="workspace-panel grid gap-3 p-3 sm:grid-cols-[1fr_1fr_1fr_1fr_1fr_auto] sm:items-end">
                     <div>
                       <p className="font-semibold">{holding.symbol}</p>
                       <p className="text-xs text-muted-foreground">
@@ -322,11 +322,11 @@ function DividendContent() {
               Some dividend inputs use a different currency than the latest quote. Update those inputs to the quote currency to include them in the projection.
             </p>
           )}
-          <section className="mb-5 rounded-xl border border-border/50 bg-card/30 p-5">
+          <section className="workspace-panel mb-5 p-5">
             <h2 className="mb-5 font-semibold">Five-year payout ladder starting next month</h2>
             <div className="space-y-4">
               {projection.map((year) => (
-                <div key={year.year} className="grid gap-3 rounded-lg border border-border/40 p-3 sm:grid-cols-[5rem_1fr] sm:items-start">
+                <div key={year.year} className="workspace-panel grid gap-3 p-3 sm:grid-cols-[5rem_1fr] sm:items-start">
                   <span className="pt-1 text-sm font-semibold">{year.year}</span>
                   <div className="space-y-2">
                     {projectionCurrencies.map((code) => {
@@ -354,7 +354,7 @@ function DividendContent() {
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {projection.map((year) => (
-                <div key={`${year.year}-summary`} className="rounded-lg border border-border/40 p-3 text-sm">
+                <div key={`${year.year}-summary`} className="workspace-panel p-3 text-sm">
                   <p className="font-medium">{year.year}</p>
                   {projectionCurrencies.map((code) => (
                     <p key={code} className="mt-1 text-muted-foreground">
@@ -365,7 +365,7 @@ function DividendContent() {
               ))}
             </div>
           </section>
-          <section className="mb-5 overflow-x-auto rounded-xl border border-border/50 bg-card/30 p-5">
+          <section className="workspace-panel mb-5 overflow-x-auto p-5">
             <h2 className="mb-3 font-semibold">Estimated payout calendar by month</h2>
             <p className="mb-4 text-xs text-muted-foreground">Months are evenly spaced using the selected frequency, not actual issuer payment dates.</p>
             {projectionCurrencies.map((code) => (

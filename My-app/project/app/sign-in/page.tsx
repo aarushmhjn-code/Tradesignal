@@ -79,166 +79,134 @@ export default function SignInPage() {
   // ===== WELCOME / LANDING VIEW =====
   if (view === 'welcome') {
     return (
-      <div className="flex min-h-[calc(100vh-73px)] items-center justify-center px-6 py-12">
-        <div className="w-full max-w-lg">
-          {/* Title */}
-          <h1 className="mb-6 text-center text-4xl font-semibold tracking-tight animate-fade-in-up sm:text-5xl">
-            A clearer view of the market.
-          </h1>
+      <div className="landing-page relative min-h-[calc(100vh-4rem)] overflow-hidden px-4 py-10 sm:px-6 lg:min-h-screen lg:px-10 lg:py-12">
+        <div className="landing-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto grid min-h-[inherit] w-full max-w-[88rem] items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+          <section className="relative z-10 mx-auto w-full max-w-2xl lg:mx-0">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary animate-fade-in-up">
+              <TrendingUp className="h-3.5 w-3.5" />
+              MARKET INSIGHTS, MADE CLEAR
+            </div>
+            <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05] tracking-[-0.045em] animate-fade-in-up sm:text-6xl xl:text-7xl">
+              A clearer view
+              <br />
+              of the <span className="text-primary">market.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground animate-fade-in-up sm:text-lg">
+              Follow stocks, forex, and crypto with a calmer view of what is moving—and the context to understand why.
+            </p>
 
-          {/* Animated Stock Chart Card */}
-          <div
-            className="relative mb-6 overflow-hidden rounded-lg border border-border/60 bg-card p-6 animate-fade-in-up"
-            style={{ animationDelay: '0.08s' }}
-          >
-            {/* Chart header */}
-            <div className="relative mb-4 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/20">
-                  <TrendingUp className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-bold tracking-tight">AAPL</span>
-                    <span className="flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success ring-1 ring-success/20">
-                      <TrendingUp className="h-3 w-3" />
-                      +1.24%
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted-foreground">Apple Inc.</p>
-                </div>
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-border/70 bg-card/65 p-4">
+                <p className="text-sm font-semibold text-foreground">Your watchlist</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">Keep the assets you follow in one place.</p>
               </div>
-              <div className="text-right">
-                <p className="text-lg font-semibold tabular-nums">$189.42</p>
-                <p className="flex items-center justify-end gap-0.5 text-xs text-success tabular-nums">
-                  <TrendingUp className="h-3 w-3" />
-                  +$2.32
-                </p>
+              <div className="rounded-xl border border-border/70 bg-card/65 p-4">
+                <p className="text-sm font-semibold text-foreground">Useful context</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">Understand price moves without the noise.</p>
+              </div>
+              <div className="rounded-xl border border-border/70 bg-card/65 p-4">
+                <p className="text-sm font-semibold text-foreground">Practice safely</p>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">Explore paper trading with no real orders.</p>
               </div>
             </div>
 
-            {/* Animated SVG chart */}
-            <div className="relative h-40 w-full">
-              <svg
-                viewBox="0 0 400 160"
-                className="h-full w-full"
-                preserveAspectRatio="none"
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button
+                size="lg"
+                className="h-12 w-full px-6 text-sm font-semibold shadow-lg shadow-primary/15 transition-transform hover:-translate-y-0.5 sm:w-auto"
+                onClick={() => startAuth('signup')}
               >
-                <defs>
-                  <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="hsl(158 64% 42%)" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="hsl(158 64% 42%)" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
+                Get started
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              <button
+                onClick={() => startAuth('signin')}
+                className="h-12 rounded-lg border border-border/70 bg-card/40 px-5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-card/80"
+              >
+                Sign in to your account
+              </button>
+            </div>
 
-                {/* Grid lines */}
-                {[40, 80, 120].map((y) => (
-                  <line
-                    key={y}
-                    x1="0"
-                    y1={y}
-                    x2="400"
-                    y2={y}
-                    stroke="hsl(222 35% 16%)"
-                    strokeWidth="1"
-                    strokeDasharray="4 4"
+            <p className="mt-6 text-xs text-muted-foreground/80">
+              Market information is educational and is not financial advice.
+            </p>
+          </section>
+
+          <section className="landing-preview relative mx-auto w-full max-w-2xl animate-fade-in-up" aria-label="Market dashboard preview">
+            <div className="landing-preview-glow pointer-events-none absolute -inset-8 rounded-[3rem]" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/90 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:rounded-3xl sm:p-7">
+              <div className="mb-6 flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Market snapshot</p>
+                  <p className="mt-1 text-sm text-foreground">A quick look at a familiar name</p>
+                </div>
+                <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary">
+                  Preview
+                </span>
+              </div>
+
+              <div className="relative mb-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20">
+                    <TrendingUp className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-lg font-bold tracking-tight">AAPL</span>
+                      <span className="flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success ring-1 ring-success/20">
+                        <TrendingUp className="h-3 w-3" />
+                        +1.24%
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground">Apple Inc.</p>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <p className="text-lg font-semibold tabular-nums">$189.42</p>
+                  <p className="flex items-center justify-end gap-0.5 text-xs text-success tabular-nums">
+                    <TrendingUp className="h-3 w-3" />
+                    +$2.32
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative h-44 w-full rounded-xl border border-border/50 bg-background/45 p-2 sm:h-56 sm:p-3">
+                <svg viewBox="0 0 400 160" className="h-full w-full" preserveAspectRatio="none" aria-label="Illustrative rising stock chart">
+                  <defs>
+                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="hsl(158 64% 42%)" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="hsl(158 64% 42%)" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  {[40, 80, 120].map((y) => (
+                    <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="hsl(222 35% 16%)" strokeWidth="1" strokeDasharray="4 4" />
+                  ))}
+                  <path
+                    d="M 0 120 L 40 110 L 80 115 L 120 95 L 160 100 L 200 80 L 240 70 L 280 75 L 320 55 L 360 45 L 400 50 L 400 160 L 0 160 Z"
+                    fill="url(#chartGradient)"
+                    className="animate-chart-area"
                   />
-                ))}
+                  <path
+                    d="M 0 120 L 40 110 L 80 115 L 120 95 L 160 100 L 200 80 L 240 70 L 280 75 L 320 55 L 360 45 L 400 50"
+                    fill="none"
+                    stroke="hsl(158 64% 42%)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="animate-chart-line"
+                  />
+                  <circle cx="400" cy="50" r="5" fill="hsl(158 64% 42%)" className="animate-chart-dot" />
+                </svg>
+              </div>
 
-                {/* Area fill */}
-                <path
-                  d="M 0 120 L 40 110 L 80 115 L 120 95 L 160 100 L 200 80 L 240 70 L 280 75 L 320 55 L 360 45 L 400 50 L 400 160 L 0 160 Z"
-                  fill="url(#chartGradient)"
-                  className="animate-chart-area"
-                />
-
-                {/* Main line */}
-                <path
-                  d="M 0 120 L 40 110 L 80 115 L 120 95 L 160 100 L 200 80 L 240 70 L 280 75 L 320 55 L 360 45 L 400 50"
-                  fill="none"
-                  stroke="hsl(158 64% 42%)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="animate-chart-line"
-                />
-
-                {/* End dot */}
-                <circle
-                  cx="400"
-                  cy="50"
-                  r="5"
-                  fill="hsl(158 64% 42%)"
-                  className="animate-chart-dot"
-                />
-              </svg>
+              <div className="relative mt-4 flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">Bullish</span>
+                <span className="rounded-md border border-border/60 px-2.5 py-1 text-xs font-medium text-muted-foreground">30-day trend</span>
+                <span className="ml-auto text-xs text-muted-foreground">Illustrative data</span>
+              </div>
             </div>
-
-            {/* Mini signal tags */}
-            <div className="relative mt-4 flex items-center gap-2">
-              <span className="rounded-md bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">
-                Bullish
-              </span>
-              <span className="rounded-md border border-border/60 px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                30-day trend
-              </span>
-              <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
-                <span className="h-1.5 w-1.5 rounded-full bg-success animate-ticker-blink" />
-                Live data
-              </span>
-            </div>
-          </div>
-
-          {/* Tagline */}
-          <p
-            className="mb-8 text-center text-lg font-medium text-muted-foreground animate-fade-in-up"
-            style={{ animationDelay: '0.16s' }}
-          >
-            Follow prices. Keep the context. Move carefully.
-          </p>
-
-          <div className="mb-8 grid gap-px overflow-hidden rounded-lg border border-border/60 bg-border/60 text-left sm:grid-cols-3">
-            <div className="bg-card px-4 py-3 text-xs text-muted-foreground">
-              <p className="font-semibold text-foreground">Watchlist</p>
-              Stocks, forex, and crypto
-            </div>
-            <div className="bg-card px-4 py-3 text-xs text-muted-foreground">
-              <p className="font-semibold text-foreground">Price alerts</p>
-              Set thresholds that matter
-            </div>
-            <div className="bg-card px-4 py-3 text-xs text-muted-foreground">
-              <p className="font-semibold text-foreground">Paper trading</p>
-              Practice without real orders
-            </div>
-          </div>
-
-          {/* Buttons */}
-          <div
-            className="flex flex-col items-center gap-3 animate-fade-in-up"
-            style={{ animationDelay: '0.28s' }}
-          >
-            <Button
-              size="lg"
-              className="h-14 w-full max-w-xs text-base"
-              onClick={() => startAuth('signup')}
-            >
-              <span className="flex items-center gap-2">
-                Sign Up
-                <ArrowRight className="h-5 w-5" />
-              </span>
-            </Button>
-
-            <button
-              onClick={() => startAuth('signin')}
-              className="text-sm font-medium text-muted-foreground transition-all hover:text-foreground"
-            >
-              Already have an account? <span className="text-primary hover:underline">Sign In</span>
-            </button>
-          </div>
-
-          <p className="mt-8 text-center text-xs text-muted-foreground">
-            ⚠️ Educational estimate only. Not guaranteed financial advice.
-          </p>
+          </section>
         </div>
       </div>
     );
