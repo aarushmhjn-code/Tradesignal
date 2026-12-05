@@ -1,0 +1,11 @@
+[functions.groq-chat]
+verify_jwt = false
+
+[functions.stock-data]
+verify_jwt = false
+
+[functions.estimate-stock]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

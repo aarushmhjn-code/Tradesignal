@@ -1,0 +1,1 @@
+export const PAPER_STARTING_CASH = 10_000;
