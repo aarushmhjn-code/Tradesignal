@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, AlertCircle, Loader2, TrendingUp, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, AlertCircle, Loader2, TrendingUp, DollarSign, Coins, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/components/auth-provider';
@@ -138,72 +138,59 @@ export default function SignInPage() {
             <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/90 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:rounded-3xl sm:p-7">
               <div className="mb-6 flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Market snapshot</p>
-                  <p className="mt-1 text-sm text-foreground">A quick look at a familiar name</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Market overview</p>
+                  <p className="mt-1 text-sm text-foreground">One view across the markets</p>
                 </div>
                 <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary">
                   Preview
                 </span>
               </div>
 
-              <div className="relative mb-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20">
-                    <TrendingUp className="h-5 w-5 text-primary" />
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-background/45 p-3 sm:p-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                    <TrendingUp className="h-5 w-5" />
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg font-bold tracking-tight">AAPL</span>
-                      <span className="flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success ring-1 ring-success/20">
-                        <TrendingUp className="h-3 w-3" />
-                        +1.24%
-                      </span>
-                    </div>
-                    <p className="text-xs text-muted-foreground">Apple Inc.</p>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">Stocks</p>
+                    <p className="text-xs text-muted-foreground">Equities</p>
                   </div>
+                  <svg viewBox="0 0 100 32" className="hidden h-8 w-20 sm:block" aria-hidden="true">
+                    <path d="M2 25 L18 21 L32 23 L48 13 L62 17 L78 8 L98 5" fill="none" stroke="hsl(var(--chart-1))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span className="w-16 text-right text-xs font-medium text-muted-foreground">Market data</span>
                 </div>
-                <div className="text-right">
-                  <p className="text-lg font-semibold tabular-nums">$189.42</p>
-                  <p className="flex items-center justify-end gap-0.5 text-xs text-success tabular-nums">
-                    <TrendingUp className="h-3 w-3" />
-                    +$2.32
-                  </p>
+                <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-background/45 p-3 sm:p-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-chart-4/10 text-chart-4 ring-1 ring-chart-4/20">
+                    <DollarSign className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">Forex</p>
+                    <p className="text-xs text-muted-foreground">Currency pairs</p>
+                  </div>
+                  <svg viewBox="0 0 100 32" className="hidden h-8 w-20 sm:block" aria-hidden="true">
+                    <path d="M2 17 L18 12 L34 18 L50 14 L66 20 L82 13 L98 16" fill="none" stroke="hsl(var(--chart-4))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span className="w-16 text-right text-xs font-medium text-muted-foreground">24/5 markets</span>
+                </div>
+                <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-background/45 p-3 sm:p-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-chart-3/10 text-chart-3 ring-1 ring-chart-3/20">
+                    <Coins className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">Crypto</p>
+                    <p className="text-xs text-muted-foreground">Digital assets</p>
+                  </div>
+                  <svg viewBox="0 0 100 32" className="hidden h-8 w-20 sm:block" aria-hidden="true">
+                    <path d="M2 24 L18 8 L34 18 L50 10 L66 22 L82 12 L98 5" fill="none" stroke="hsl(var(--chart-3))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span className="w-16 text-right text-xs font-medium text-muted-foreground">Always on</span>
                 </div>
               </div>
 
-              <div className="relative h-44 w-full rounded-xl border border-border/50 bg-background/45 p-2 sm:h-56 sm:p-3">
-                <svg viewBox="0 0 400 160" className="h-full w-full" preserveAspectRatio="none" aria-label="Illustrative rising stock chart">
-                  <defs>
-                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="hsl(158 64% 42%)" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="hsl(158 64% 42%)" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  {[40, 80, 120].map((y) => (
-                    <line key={y} x1="0" y1={y} x2="400" y2={y} stroke="hsl(222 35% 16%)" strokeWidth="1" strokeDasharray="4 4" />
-                  ))}
-                  <path
-                    d="M 0 120 L 40 110 L 80 115 L 120 95 L 160 100 L 200 80 L 240 70 L 280 75 L 320 55 L 360 45 L 400 50 L 400 160 L 0 160 Z"
-                    fill="url(#chartGradient)"
-                    className="animate-chart-area"
-                  />
-                  <path
-                    d="M 0 120 L 40 110 L 80 115 L 120 95 L 160 100 L 200 80 L 240 70 L 280 75 L 320 55 L 360 45 L 400 50"
-                    fill="none"
-                    stroke="hsl(158 64% 42%)"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="animate-chart-line"
-                  />
-                  <circle cx="400" cy="50" r="5" fill="hsl(158 64% 42%)" className="animate-chart-dot" />
-                </svg>
-              </div>
-
-              <div className="relative mt-4 flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">Bullish</span>
-                <span className="rounded-md border border-border/60 px-2.5 py-1 text-xs font-medium text-muted-foreground">30-day trend</span>
-                <span className="ml-auto text-xs text-muted-foreground">Illustrative data</span>
+              <div className="mt-4 flex items-center justify-between">
+                <span className="rounded-md border border-border/60 px-2.5 py-1 text-xs font-medium text-muted-foreground">Stocks · Forex · Crypto</span>
+                <span className="text-xs text-muted-foreground">Illustrative preview</span>
               </div>
             </div>
           </section>
